@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CloudWise helps students choose cloud service and deployment models, estimate costs and understand auto-scaling." />
+  <title>CloudWise | Cloud Cost & Model Advisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="nav"><a class="brand" href="#top"><span class="brand-mark">C</span> cloudwise</a><span class="nav-note">ABES CLOUD ADVISOR · STUDENT VARIANT 26</span></nav>
+  <main id="top">
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> YOUR CLOUD DECISION, SIMPLIFIED</div>
+      <h1>Make smarter<br><em>cloud decisions.</em></h1>
+      <p class="hero-copy">Find the right cloud model, understand the monthly cost, and see how auto-scaling responds to changing demand.</p>
+      <a class="primary-link" href="#advisor">Explore the advisor <span>↓</span></a>
+      <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+    </section>
+
+    <section class="section" id="advisor">
+      <div class="section-heading"><div><div class="eyebrow">01 / RECOMMENDATION ENGINE</div><h2>What are you building?</h2></div><p>Tell us about your application. CloudWise will suggest a service model and deployment approach.</p></div>
+      <div class="panel form-panel">
+        <div class="field-grid">
+          <label>Application type<select id="appType"><option value="web">College / business web application</option><option value="storage">File storage and sharing platform</option><option value="custom">Custom software with full server control</option><option value="email">Email, documents or ready-made productivity tool</option><option value="data">Data processing / analytics application</option></select></label>
+          <label>Expected users<select id="users"><option value="small">Below 500</option><option value="medium" selected>500 – 5,000</option><option value="large">5,000 – 50,000</option><option value="xlarge">Above 50,000</option></select></label>
+          <label>Data sensitivity<select id="sensitivity"><option value="normal">Normal business data</option><option value="sensitive">Sensitive / confidential data</option></select></label>
+          <label>Budget priority<select id="budget"><option value="low">Lowest possible cost</option><option value="balanced" selected>Balance cost and control</option><option value="control">More control and customization</option></select></label>
+        </div>
+        <button class="button" id="recommendBtn">Generate recommendation <span>↗</span></button>
+        <div class="result hidden" id="recommendation" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section alt-section" id="cost">
+      <div class="section-heading"><div><div class="eyebrow">02 / CLOUD ECONOMICS</div><h2>Estimate your monthly cost.</h2></div><p>Compare three service-model options. The current figures are clearly marked as sample rates until the official ABES rate card is available.</p></div>
+      <div class="cost-layout">
+        <div class="panel inputs-panel">
+          <label>Compute hours per month <output id="hoursOut">300</output><input id="hours" type="range" min="50" max="720" step="10" value="300"></label>
+          <label>Storage required (GB) <output id="storageOut">50 GB</output><input id="storage" type="range" min="10" max="500" step="10" value="50"></label>
+          <label>Monthly data transfer (GB) <output id="transferOut">100 GB</output><input id="transfer" type="range" min="10" max="1000" step="10" value="100"></label>
+          <p class="tiny-note">IMPORTANT: Sample rates only — not official ABES prices. Replace these values when you obtain the problem statement.</p>
+        </div>
+        <div class="panel cost-panel"><div class="cost-top"><div><div class="eyebrow">ESTIMATED MONTHLY BILL</div><h3>Cost comparison</h3></div><span class="currency">INR / month</span></div><div id="costRows" class="cost-rows"></div><div class="best-cost" id="bestCost"></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="scaling">
+      <div class="section-heading"><div><div class="eyebrow">03 / RAPID ELASTICITY</div><h2>Watch demand change.</h2></div><p>Simulate a 24-hour workload. Instances increase when CPU demand crosses the threshold and decrease when demand falls.</p></div>
+      <div class="panel scaling-panel">
+        <div class="scale-controls"><label>Minimum instances<input id="minInstances" type="number" min="1" max="10" value="1"></label><label>Maximum instances<input id="maxInstances" type="number" min="2" max="20" value="6"></label><label>Scale-out threshold<input id="threshold" type="number" min="30" max="95" value="70"><small>% CPU</small></label><button class="button" id="simulateBtn">Run 24-hour simulation ↗</button></div>
+        <div class="chart-wrap"><div class="chart-legend"><span><i class="dot demand"></i> CPU demand</span><span><i class="dot capacity"></i> Active instances</span></div><canvas id="scaleChart" height="230" aria-label="24 hour auto-scaling chart"></canvas></div>
+        <div class="scale-summary" id="scaleSummary"><div><strong>24</strong><span>hours simulated</span></div><div><strong>—</strong><span>peak instances</span></div><div><strong>—</strong><span>scale events</span></div><div><strong>—</strong><span>average instances</span></div></div>
+      </div>
+    </section>
+
+    <section class="section concepts-section"><div class="eyebrow">04 / CLOUD FUNDAMENTALS</div><h2>Cloud concepts, in context.</h2><div class="concept-grid"><article><span>01</span><h3>IaaS</h3><p>Rent virtualized compute, storage and networking. You manage the operating system and applications.</p></article><article><span>02</span><h3>PaaS</h3><p>Deploy your code on a managed platform. The provider handles the runtime and infrastructure.</p></article><article><span>03</span><h3>SaaS</h3><p>Use a complete application over the internet. The provider manages the software and infrastructure.</p></article><article><span>04</span><h3>Deployment models</h3><p>Public, private, hybrid and community clouds describe who owns and shares the infrastructure.</p></article></div></section>
+  </main>
+  <footer><span class="brand"><span class="brand-mark">C</span> cloudwise</span><span>Student cloud computing project · ABES</span><span id="apiStatus">Checking API…</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
